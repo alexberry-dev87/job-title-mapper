@@ -1,0 +1,13 @@
+{
+  "format_version": 1,
+  "ai_batch_size": 100,
+  "approved_share_needed": 0.95,
+  "held_titles_file": "held_title_choices.csv",
+  "master_file": "title_master.csv",
+  "max_unclassified_share": 0.01,
+  "offer_description": "Payroll services for companies that want their staff paid correctly and on time",
+  "organisation_name": "Tallowmint Payroll Services",
+  "owner_name": "Tallowmint owner",
+  "reader_name": "claude",
+  "worker_model": "Opus or Sonnet"
+}

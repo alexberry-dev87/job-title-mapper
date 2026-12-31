@@ -1,0 +1,37 @@
+{
+  "format_version": 1,
+  "subject": "own",
+  "categories": [
+    {"id": "category-unreviewed", "label": "Removal waiting for the owner", "state": "pending", "follows": "", "owner_quote": "", "date": "", "note": ""},
+    {"id": "category-not-buyers", "label": "Never our buyer", "state": "ruled", "follows": "", "owner_quote": "These people do not choose a payroll service", "date": "2026-11-16", "note": ""},
+    {"id": "category-count-only", "label": "Counted, never approached", "state": "status_only", "follows": "", "owner_quote": "Count them but do not go after them", "date": "2026-11-16", "note": ""},
+    {"id": "category-early-career", "label": "Early career", "state": "", "follows": "category-unreviewed", "owner_quote": "", "date": "", "note": ""}
+  ],
+  "default_category": "category-unreviewed",
+  "rules": [
+    {"id": "exclude-bureau", "label": "Works for a payroll bureau, payroll provider or payroll vendor", "teams": [], "not_teams": [], "may_be_idle": false,
+     "when": {"pattern": "\\bpayroll (?:bureau|provider|vendor)\\b"},"unless": null, "category": "category-not-buyers", "category_by_term": {}, "note": ""},
+    {"id": "exclude-teaching", "label": "Teaches for a living", "teams": [], "not_teams": [], "may_be_idle": false,
+     "when": {"pattern": "\\b(?:lecturer|teacher|trainer|tutor)\\b"}, "unless": null,"category": "category-not-buyers", "category_by_term": {}, "note": ""},
+    {"id": "exclude-not-working", "label": "Studying, starting out or no longer in the job", "teams": [], "not_teams": [], "may_be_idle": false,
+     "when": {"terms": "inactive_words"}, "unless": null, "category": "category-early-career", "category_by_term": {"inactive_004": "category-not-buyers", "inactive_005": "category-not-buyers"}, "note": ""},
+    {"id": "exclude-self-employed", "label": "Works alone", "teams": [], "not_teams": [], "may_be_idle": false,
+     "when": {"pattern": "\\b(?:freelance|freelancer|self employed)\\b"}, "unless": null, "category": "category-not-buyers", "category_by_term": {}, "note": ""},
+    {"id": "exclude-recruiters", "label": "Recruiters below director", "teams": [], "not_teams": [], "may_be_idle": false,
+     "when": {"pattern": "\\b(?:recruit|recruiter|recruiters|recruiting|recruitment)\\b"}, "unless": {"any": [{"pattern": "\\b(?:director|head of)\\b"}, {"test": "keeper-words"}]}, "category": "category-count-only", "category_by_term": {}, "note": ""},
+    {"id": "exclude-sales", "label": "Sales roles", "teams": [], "not_teams": [], "may_be_idle": false,
+     "when": {"pattern": "\\b(?:account executive|sales)\\b"}, "unless": {"pattern": "\\bsales ledger\\b"}, "category": "category-unreviewed", "category_by_term": {}, "note": ""},
+    {"id": "exclude-technology-major", "label": "Developers and help desk in major employers", "teams": ["segment:segment-major"], "not_teams": [], "may_be_idle": false,
+     "when": {"pattern": "\\b(?:developer|help desk|helpdesk|it support|technical support)\\b"}, "unless": {"test": "keeper-words"}, "category": "category-unreviewed", "category_by_term": {}, "note": ""},
+    {"id": "exclude-front-desk", "label": "Front desk and data entry, except in small businesses", "teams": [], "not_teams": ["sales-all-small"], "may_be_idle": false,
+     "when": {"pattern": "\\b(?:data entry|receptionist)\\b"}, "unless": {"test": "keeper-words"}, "category": "category-unreviewed", "category_by_term": {}, "note": ""},
+    {"block": "block-small-businesses", "teams": ["segment:segment-small"], "not_teams": [], "may_be_idle": false, "when": null, "unless": null,
+     "rules": [
+       {"id": "exclude-small-developer", "label": "Developers in small businesses", "teams": [], "not_teams": [], "may_be_idle": false,
+        "when": {"pattern": "\\bsoftware (?:developer|engineer)\\b"}, "unless": {"test": "keeper-words"}, "category": "category-not-buyers", "category_by_term": {}, "note": ""},
+       {"id": "exclude-small-analyst", "label": "Financial analysts in small businesses", "teams": [], "not_teams": [], "may_be_idle": false,
+        "when": {"pattern": "\\bfinancial analyst\\b"}, "unless": {"test": "keeper-words"}, "category": "category-unreviewed", "category_by_term": {}, "note": ""}
+     ],
+     "otherwise": null}
+  ]
+}

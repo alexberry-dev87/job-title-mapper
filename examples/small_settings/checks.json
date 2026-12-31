@@ -1,0 +1,12 @@
+{
+  "format_version": 1,
+  "never_in": [
+    {"id": "check-teaches-payroll", "label": "A course giver has slipped onto the map", "when": {"pattern": "\\bpayroll (?:lecturer|teacher|trainer|tutor)\\b"}}
+  ],
+  "always_in": [
+    {"id": "check-payroll-lead", "label": "Someone in charge of the pay run was dropped", "when": {"pattern": "\\b(?:head of payroll|payroll director|payroll manager)\\b"}}
+  ],
+  "watch_lists": [
+    {"id": "watch-reward", "label": "Reward and benefits titles", "when": {"pattern": "\\b(?:benefits|reward)\\b"}}
+  ]
+}

@@ -1,0 +1,4 @@
+ruling_id,title,teams,not_teams,may_be_idle,decision,state,owner_quote,date,note
+ruling_001,finance systems analyst,,,,out,ruled,This role only keeps the finance system running,2026-11-23,
+ruling_002,finance systems analyst,segment:segment-small,,,in,ruled,In a small business this role often runs the pay system,2026-11-23,
+ruling_003,Lifeguard,,,,out,pending,Probably not a buyer,2026-11-23,

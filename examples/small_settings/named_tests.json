@@ -1,0 +1,18 @@
+{
+  "format_version": 1,
+  "tests": [
+    {"id": "assistant", "label": "Assists or supports somebody else", "when": {"any": [
+      {"pattern": "\\b(?:assistant|(?<!company )secretary) (?:for|to)\\b"},
+      {"pattern": "\\b(?:support (?:for|to)|supporting|supports) (?:\\w+ ){0,3}?(?:ceo|cfo|chief|director|directors|founder|founders|head|manager|managers|owner|owners|president)\\b(?! (?:office|team)\\b)"},
+      {"pattern": "\\b(?:assisting|assists)\\b"},
+      {"pattern": "\\b(?:executive|personal) assistant\\b"},
+      {"pattern": "^(?:assistant|secretary)$"}
+    ]}},
+    {"id": "payroll-own-work", "label": "Payroll is the holder's own work", "when":
+      {"pattern": "\\b(?:payroll(?! (?:lecturer|recruiter|recruitment|teacher|trainer|tutor)\\b)|payslip)\\b"}},
+    {"id": "keeper-words", "label": "Words that one of the keep rules holds in", "when": {"any": [
+      {"test": "payroll-own-work"},
+      {"pattern": "\\b(?:bookkeeper|bookkeeping|cfo|chief financial officer|chief people officer|chro|compensation (?:&|and) benefits|finance director|head of finance|head of hr|hr director|office manager|pay (?:&|and) benefits)\\b"}
+    ]}}
+  ]
+}

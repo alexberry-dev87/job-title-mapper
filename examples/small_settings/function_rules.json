@@ -1,0 +1,76 @@
+{
+  "format_version": 1,
+  "subject": "own",
+  "not_placed_when": {"pattern": "\\b(?:cs|pm)\\b"},
+  "vague_when": {"any": [
+    {"every_word": "general_words"},
+    {"pattern": "^(?:business|company|firm) (?:founder|owner)$|^(?:founder|owner)(?: of (?:a|the) (?:business|company|firm))?$"}
+  ]},
+  "functions": [
+    {"id": "function-teaching", "label": "Teaches payroll or HR", "when": {"pattern": "\\b(?:hr|payroll) (?:lecturer|teacher|trainer|tutor)\\b"}, "unless": null, "add": ["Other"], "drop": [], "stop": true},
+    {"id": "function-payroll", "label": "Work on pay is named", "when": {"test": "payroll-own-work"}, "unless": null, "add": ["Payroll"], "drop": [], "stop": false},
+    {"id": "function-pay-benefits", "label": "Pay and benefits", "when": {"pattern": "\\b(?:compensation|pay) (?:&|and) benefits\\b"}, "unless": null, "add": ["Human resources"], "drop": [], "stop": false},
+    {"id": "function-people", "label": "Human resources words", "when": {"pattern": "\\b(?:chro|head of people|hr|human resources|people (?:director|manager|officer|operations|partner)|recruit|recruiter|recruiters|recruiting|recruitment|talent)\\b"}, "unless": null, "add": ["Human resources"], "drop": [], "stop": false},
+    {"id": "function-finance", "label": "Finance words", "when": {"pattern": "\\b(?:accountant|accounting|accounts|auditor|bookkeeper|bookkeeping|cfo|controller|finance|financial|treasurer|treasury)\\b"}, "unless": null, "add": ["Finance"], "drop": [], "stop": false},
+    {"id": "function-office", "label": "Office words", "when": {"pattern": "\\b(?:administrative|data entry|office (?:administrator|assistant|clerk|coordinator|manager|supervisor)|receptionist|(?<!company )secretary)\\b|^(?:senior )?administrator$"}, "unless": null, "add": ["Office and administration"], "drop": [], "stop": false},
+    {"id": "function-technology", "label": "Technology words", "when": {"pattern": "\\b(?:developer|help desk|helpdesk|information technology|it|software|systems (?:administrator|analyst|engineer)|technical support)\\b"}, "unless": null, "add": ["Information technology"], "drop": [], "stop": false},
+    {"id": "function-sales", "label": "Sales words", "when": {"pattern": "\\b(?:account (?:director|executive|manager)|business development|sales)\\b"}, "unless": null, "add": ["Sales"], "drop": [], "stop": false},
+    {"id": "function-sales-ledger", "label": "A sales ledger is accounts work", "when": {"pattern": "\\bsales ledger\\b"}, "unless": null, "add": ["Finance"], "drop": ["Sales"], "stop": false},
+    {"id": "function-outside-list", "label": "Functions outside the list", "when": {"pattern": "\\b(?:company secretary|customer service|customer services|lawyer|lecturer|legal|logistics|marketing|nurse|project|projects|teacher|trainer|training|tutor|warehouse)\\b"}, "unless": {"found": "anything"}, "add": ["Other"], "drop": [], "stop": false},
+    {"id": "function-assisting", "label": "Only says it assists somebody", "when": {"test": "assistant", "view": "settled"}, "unless": {"found": "anything"}, "add": ["Office and administration"], "drop": [], "stop": false}
+  ],
+  "function_details": {
+    "Payroll": {"rules": [
+      {"id": "detail-pay-systems", "when": {"pattern": "\\b(?:hris|software|system|systems)\\b"}, "unless": null, "function_detail": "Payroll systems"},
+      {"id": "detail-pay-management", "when": {"fact": "level", "in": ["@leader-levels", "Manager"]}, "unless": null, "function_detail": "Payroll management"},
+      {"id": "detail-pay-processing", "when": {"pattern": "\\b(?:administrator|assistant|clerk|officer|specialist)\\b"}, "unless": null, "function_detail": "Payroll processing"}
+    ], "otherwise": "Payroll general"},
+    "Human resources": {"rules": [
+      {"id": "detail-recruitment", "when": {"pattern": "\\b(?:recruit|recruiter|recruiters|recruiting|recruitment|talent)\\b"}, "unless": null, "function_detail": "Recruitment"},
+      {"id": "detail-people-leaders", "when": {"fact": "level", "in": ["C-level", "EVP / SVP", "VP", "Head of", "Senior Director", "Director"]}, "unless": null, "function_detail": "HR leadership"}
+    ], "otherwise": "HR general"},
+    "Finance": {"rules": [
+      {"id": "detail-accounts", "when": {"pattern": "\\b(?:accountant|accounting|accounts|auditor|bookkeeper|bookkeeping|ledger)\\b"}, "unless": null, "function_detail": "Bookkeeping and accounts"},
+      {"id": "detail-planning", "when": {"pattern": "\\bfinancial (?:analyst|planning)\\b"}, "unless": null, "function_detail": "Financial planning"}
+    ], "otherwise": "Finance general"},
+    "Office and administration": {"rules": [
+      {"id": "detail-assisting", "when": {"any": [{"test": "assistant", "view": "settled"}, {"pattern": "\\b(?:administrative|office) assistant\\b"}]}, "unless": {"pattern": "\\b(?:administrator|clerk|coordinator|manager|officer|receptionist|supervisor)\\b"}, "function_detail": "Assistants and support"},
+      {"id": "detail-office-management", "when": {"pattern": "\\boffice (?:manager|supervisor)\\b"}, "unless": null, "function_detail": "Office management"}
+    ], "otherwise": "Administration general"},
+    "Information technology": {"rules": [
+      {"id": "detail-user-support", "when": {"pattern": "\\b(?:help desk|helpdesk|support)\\b"}, "unless": null, "function_detail": "IT support"},
+      {"id": "detail-development", "when": {"pattern": "\\b(?:developer|software engineer)\\b"}, "unless": null, "function_detail": "Software development"}
+    ], "otherwise": "IT general"},
+    "Sales": {"rules": [
+      {"id": "detail-named-accounts", "when": {"pattern": "\\baccount (?:director|executive|manager)\\b"}, "unless": null, "function_detail": "Account management"}
+    ], "otherwise": "Sales general"},
+    "Other": {"rules": [], "otherwise": "Other general"}
+  },
+  "level": {
+    "routes": [
+      {"id": "route-assistant", "when": {"test": "assistant", "view": "settled"}, "read_from": "own", "otherwise": "Assistant"},
+      {"id": "route-usual", "when": null, "read_from": "own", "otherwise": "Not stated"}
+    ],
+    "ladder": [
+      {"id": "level-chief", "when": {"pattern": "\\b(?:ceo|cfo|chief(?: \\w+){0,3} officer|chro|cio|coo|cto|managing director|(?<!vice )president)\\b"}, "level": "C-level"},
+      {"id": "level-executive-vice", "when": {"pattern": "\\b(?:evp|executive vice president|senior vice president|svp)\\b"}, "level": "EVP / SVP"},
+      {"id": "level-vice", "when": {"pattern": "\\b(?:vice president|vp)\\b"}, "level": "VP"},
+      {"id": "level-head", "when": {"pattern": "\\bhead of\\b"}, "level": "Head of"},
+      {"id": "level-senior-director", "when": {"pattern": "\\b(?:executive|senior) director\\b"}, "level": "Senior Director"},
+      {"id": "level-director", "when": {"pattern": "\\bdirector\\b"}, "level": "Director"},
+      {"id": "level-manager", "when": {"pattern": "\\b(?:controller|manager|supervisor|team lead|team leader)\\b"}, "level": "Manager"},
+      {"id": "level-contributor", "when": {"pattern": "\\b(?:accountant|administrator|adviser|advisor|analyst|auditor|bookkeeper|clerk|company secretary|consultant|coordinator|developer|engineer|lecturer|officer|organiser|partner|receptionist|recruiter|representative|specialist|teacher|technician|trainer|tutor)\\b|\\bexecutive\\b(?! assistant)"}, "level": "Individual contributor"},
+      {"id": "level-assistant", "when": {"pattern": "\\b(?:assistant|secretary)\\b"}, "level": "Assistant"}
+    ],
+    "double_ranks": {"view": "own", "split": "split-two-jobs", "ignore_levels": ["Assistant", "Not stated"]}
+  },
+  "scope": {
+    "subject": "own",
+    "rules": [
+      {"id": "scope-global", "when": {"pattern": "\\b(?:global|international|multinational)\\b"}, "unless": null, "scope": "global"},
+      {"id": "scope-regional", "when": {"pattern": "\\bregional\\b"}, "unless": null, "scope": "regional"},
+      {"id": "scope-country", "when": {"terms": "country_words"}, "unless": null, "scope": "country"}
+    ],
+    "otherwise": "unstated"
+  }
+}

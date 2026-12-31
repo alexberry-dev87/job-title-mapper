@@ -1,0 +1,53 @@
+case_id,title,team,row_outcome,function,function_detail,level,scope,further_functions,team_status,rule_id
+case_001,Head of Payroll,All countries major employers,placed,Payroll,Payroll management,Head of,unstated,,target_yes,keyword-payroll
+case_002,Senior Payroll Clerk,All countries small businesses,placed,Payroll,Payroll processing,Individual contributor,unstated,,target_open,keyword-payroll
+case_003,Global HR and Payroll Manager,,placed,Payroll,Payroll management,Manager,global,Human resources,,keyword-payroll
+case_004,Payroll Manager France,France major employers,placed,Payroll,Payroll management,Manager,country,,target_yes,keyword-payroll
+case_005,Finance Director,All countries major employers,placed,Finance,Finance general,Director,unstated,,target_yes,always-finance-head
+case_006,Finance Director,France major employers,placed,Finance,Finance general,Director,unstated,,target_if,always-finance-head
+case_007,Finance Director,All countries small businesses,placed,Finance,Finance general,Director,unstated,,target_open,always-finance-head
+case_008,Financieel directeur,France major employers,placed,Finance,Finance general,Director,unstated,,target_if,always-finance-head
+case_009,Hoofd loonadministratie,All countries small businesses,placed,Payroll,Payroll management,Head of,unstated,,target_yes,keyword-payroll
+case_010,Payroll Trainer,All countries major employers,out_confirmed,Other,Other general,Individual contributor,unstated,,target_no,lookalike-teaching
+case_011,Onboarding Specialist for a Payroll Provider,All countries major employers,out_confirmed,Payroll,Payroll processing,Individual contributor,unstated,,target_no,exclude-bureau
+case_012,Retired Payroll Manager,All countries major employers,out_confirmed,Payroll,Payroll management,Manager,unstated,,target_no,exclude-not-working
+case_013,Payroll Intern,All countries small businesses,out_waiting,Payroll,Payroll general,Not stated,unstated,,target_no,exclude-not-working
+case_014,Talent Recruiter,All countries major employers,placed,Human resources,Recruitment,Individual contributor,unstated,,target_no,exclude-recruiters
+case_015,Recruitment Operations Manager,All countries major employers,placed,Human resources,Recruitment,Manager,unstated,,target_open,default_in
+case_016,Sales Manager,All countries small businesses,out_waiting,Sales,Sales general,Manager,unstated,,target_no,exclude-sales
+case_017,Sales Ledger Clerk,All countries small businesses,placed,Finance,Bookkeeping and accounts,Individual contributor,unstated,,target_open,default_in
+case_018,Software Developer,All countries major employers,out_waiting,Information technology,Software development,Individual contributor,unstated,,target_no,exclude-technology-major
+case_019,Software Developer,All countries small businesses,out_confirmed,Information technology,Software development,Individual contributor,unstated,,target_no,exclude-small-developer
+case_020,Receptionist,All countries major employers,out_waiting,Office and administration,Administration general,Individual contributor,unstated,,target_no,exclude-front-desk
+case_021,Receptionist,All countries small businesses,placed,Office and administration,Administration general,Individual contributor,unstated,,target_open,default_in
+case_022,Office Manager,All countries major employers,placed,Office and administration,Office management,Manager,unstated,,target_open,rescue-office-manager
+case_023,Assistant to the Finance Director,All countries major employers,placed,Office and administration,Assistants and support,Assistant,unstated,,target_open,default_in
+case_025,Office and Wages Organiser,All countries small businesses,placed,Payroll,Payroll processing,Individual contributor,unstated,,target_yes,placement_001
+case_026,Talent Scout,All countries small businesses,placed,Human resources,Recruitment,Individual contributor,unstated,,target_open,placement_002
+case_027,Finance Systems Analyst,All countries major employers,out_confirmed,Finance,Finance general,Individual contributor,unstated,Information technology,target_open,ruling_001
+case_028,Finance Systems Analyst,All countries small businesses,placed,Finance,Finance general,Individual contributor,unstated,Information technology,target_open,ruling_002
+case_029,Lifeguard,All countries major employers,out_waiting,,,Not stated,unstated,,,ruling_003
+case_030,Warehouse Supervisor,All countries small businesses,out_waiting,Other,Other general,Manager,unstated,,target_open,never-warehouse
+case_031,Night Security Guard,All countries small businesses,out_confirmed,,,Not stated,unstated,,,never-premises
+case_032,Payroll and Benefits Manager,All countries major employers,placed,Payroll,Payroll management,Manager,unstated,,target_yes,keyword-payroll
+case_033,Kanban Coordinator,Trade fair visitors,unplaced,,,Individual contributor,unstated,,,default_in
+case_034,Payroll Clerk at Blorvane,All countries major employers,placed,Payroll,Payroll processing,Individual contributor,unstated,,target_open,keyword-payroll
+case_035,Medewerker loonadministratie,All countries small businesses,placed,Payroll,Payroll processing,Individual contributor,unstated,,target_open,keyword-payroll
+case_036,"Payroll Clerk, Zorbatex",All countries small businesses,placed,Payroll,Payroll processing,Individual contributor,unstated,,target_open,keyword-payroll
+case_037,Business Owner,All countries small businesses,too_general,,,Not stated,unstated,,,vague_in
+case_038,Company Founder,All countries small businesses,too_general,,,Not stated,unstated,,,vague_in
+case_040,Company Secretary,All countries major employers,placed,Other,Other general,Individual contributor,unstated,,target_open,default_in
+case_041,Bookkeeping Clerk,All countries small businesses,placed,Finance,Bookkeeping and accounts,Individual contributor,unstated,,target_open,rescue-bookkeeper
+case_042,Project Manager,All countries major employers,placed,Other,Other general,Manager,unstated,,target_open,default_in
+case_043,Training Manager,All countries major employers,placed,Other,Other general,Manager,unstated,,target_open,default_in
+case_044,Customer Service Manager,All countries small businesses,placed,Other,Other general,Manager,unstated,,target_open,default_in
+case_045,"Finance Director, Netherlands",All countries major employers,placed,Finance,Finance general,Director,country,,target_yes,always-finance-head
+case_050,Assistant to the Sales Director and Payroll Clerk,All countries major employers,placed,Payroll,Payroll processing,Individual contributor,unstated,,target_open,keyword-payroll
+case_051,Assistant to the HR Director / Accounts Clerk,All countries major employers,placed,Finance,Bookkeeping and accounts,Individual contributor,unstated,,target_open,default_in
+case_052,Technical Support for the Finance Team,All countries small businesses,placed,Information technology,IT support,Not stated,unstated,,target_open,default_in
+case_053,Pay and Benefits Manager,All countries major employers,placed,Human resources,HR general,Manager,unstated,,target_open,keyword-pay-benefits
+case_054,Payroll and Recruitment Manager,All countries major employers,placed,Payroll,Payroll management,Manager,unstated,Human resources,target_yes,keyword-payroll
+case_055,Payroll Software Developer,All countries major employers,placed,Payroll,Payroll systems,Individual contributor,unstated,Information technology,target_open,keyword-payroll
+case_056,Payroll Sales Manager,All countries major employers,placed,Payroll,Payroll management,Manager,unstated,Sales,target_no,keyword-payroll
+case_057,Payroll Systems Trainer,All countries major employers,placed,Payroll,Payroll systems,Individual contributor,unstated,,target_no,keyword-payroll
+case_058,Support for the Payroll System,All countries small businesses,placed,Payroll,Payroll systems,Not stated,unstated,,target_open,keyword-payroll

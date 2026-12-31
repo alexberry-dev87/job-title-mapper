@@ -1,0 +1,5 @@
+list_id,entry_id,title,teams,not_teams,may_be_idle,note
+released,released_001,kanban coordinator,,,,
+forbidden_in_report,forbidden_001,office dogsbody,,,,
+named_buyers,buyer_001,payroll and benefits manager,,,,
+named_buyers,buyer_002,payroll and reward manager,,,,

@@ -1,0 +1,53 @@
+{
+  "format_version": 1,
+  "steps": [
+    {"id": "remove-interim", "do": "replace", "pattern": "\\(interim\\)|^interim\\b", "with": "", "spaces": true, "keep_if_empty": true, "when": null},
+    {"id": "remove-temporary", "do": "replace", "pattern": "^temporary\\b", "with": "", "spaces": true, "keep_if_empty": true, "when": null},
+    {"id": "rewrite-dashes", "do": "replace", "pattern": "\\s*[–—]\\s*", "with": " - ", "spaces": true, "keep_if_empty": true, "when": null},
+    {"id": "rewrite-hyphens", "do": "replace", "pattern": "(?<=\\w)-(?=\\w)", "with": " ", "spaces": true, "keep_if_empty": true, "when": null},
+    {"id": "rewrite-spaces", "do": "replace", "pattern": "\\s+", "with": " ", "spaces": true, "keep_if_empty": true, "when": null},
+    {"id": "rewrite-commas", "do": "replace", "pattern": "[,/|()\\[\\]]", "with": " ", "spaces": true, "keep_if_empty": true, "when": null},
+    {"id": "extract-own-part", "do": "keep_own_part", "at": "\\b(assistant(?= (?:for|to)\\b)|assisting|assists|(?<!company )secretary(?= (?:for|to)\\b)|support(?= (?:for|of|to)\\b)(?! (?:for|of|to) (?:(?!(?:ceo|cfo|chief|director|directors|founder|founders|head|manager|managers|owner|owners|president)\\b)\\w+ ){0,3}?payroll (?:service|services|software|system|systems)\\b(?! (?:director|directors|head|manager|managers)\\b))|(?:supporting|supports)(?!(?:(?!(?:ceo|cfo|chief|director|directors|founder|founders|head|manager|managers|owner|owners|president)\\b)\\w+ ){0,3}?payroll (?:service|services|software|system|systems)\\b(?! (?:director|directors|head|manager|managers)\\b)))\\b.*$", "put_back": "(?:\\s*[&+,/|(]\\s*|\\s+-\\s+|\\s+(?:also|and|as well as|plus)\\s+)((?:\\w+ ){0,2}?(?:accountant|administrator|adviser|advisor|analyst|bookkeeper|clerk|consultant|coordinator|developer|engineer|lecturer|officer|receptionist|recruiter|representative|specialist|technician|trainer|tutor)\\b)", "join": " and ", "when": null},
+    {"id": "remove-employer-phrase", "do": "replace", "pattern": "\\s+(?:at|@)\\s+\\S.*$", "with": "", "spaces": true, "keep_if_empty": false, "when": null},
+    {"id": "remove-words-after-mark", "do": "replace", "pattern": "(?:\\s*[,(]\\s*|\\s+[-–]\\s+){{words}}(?!\\w).*$", "with": "", "spaces": true, "keep_if_empty": false, "when": null},
+    {"id": "remove-words-after-assistant", "do": "replace", "pattern": "\\b((?:assistant|secretary) to) {{words}}(?!\\w).*$", "with": "\\1", "spaces": true, "keep_if_empty": false, "when": null}
+  ],
+  "short_forms": [],
+  "readings": {
+    "shown": {"steps": ["remove-interim", "remove-temporary"], "spell_out": true},
+    "unplaced": {"steps": ["remove-interim"], "spell_out": false},
+    "status": {"steps": ["remove-interim"], "spell_out": true},
+    "in_out": {"steps": ["remove-interim", "remove-temporary"], "spell_out": true}
+  },
+  "views": [
+    {"id": "settled", "from": "text", "steps": ["rewrite-dashes", "rewrite-hyphens", "rewrite-spaces"]},
+    {"id": "flat", "from": "settled", "steps": ["rewrite-commas"]},
+    {"id": "own", "from": "settled", "steps": ["extract-own-part"]}
+  ],
+  "lookup_key": {"spell_out": true, "steps": []},
+  "splits": [
+    {"id": "split-two-jobs", "pattern": "\\s*[/|&]\\s*|\\s+and\\s+", "tidy": true}
+  ],
+  "list_views": {},
+  "foreign_markers": ["[áàâäçéèêëíìîïóòôöúùûü]", "\\b(?:afdeling|binnen|namens|voor)\\b"],
+  "casing": {"upper_list": "upper_forms", "lower_list": "small_words", "fixed": ["PhD"]},
+  "names": {
+    "flags": [
+      {"id": "shape-email", "pattern": "\\S+@\\S+\\.\\S+"},
+      {"id": "shape-web", "pattern": "\\b(?:http|https)://|\\bwww\\."},
+      {"id": "shape-dot", "pattern": "\\w\\.\\w"},
+      {"id": "shape-phone", "pattern": "\\+?\\d[\\d ()-]{6,}\\d"},
+      {"id": "shape-company-ending", "pattern": "\\b(?:inc|incorporated|limited|llc|llp|ltd|plc)\\b"},
+      {"id": "shape-possessive", "pattern": "\\w['’]s\\b"},
+      {"id": "shape-at-word", "pattern": "(?:\\bat\\b|(?<!\\S)@)\\s*\\w+"}
+    ],
+    "row_word_min": 3,
+    "own_value_min": 2,
+    "any_value_min": 2,
+    "cuts": [
+      {"id": "removal-employer", "words": "none", "steps": ["remove-employer-phrase"]},
+      {"id": "removal-identity", "words": "identity", "steps": ["remove-words-after-mark", "remove-words-after-assistant"]},
+      {"id": "removal-unknown", "words": "unknown", "steps": ["remove-words-after-mark", "remove-words-after-assistant"]}
+    ]
+  }
+}

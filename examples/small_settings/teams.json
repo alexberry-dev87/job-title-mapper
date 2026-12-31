@@ -1,0 +1,20 @@
+{
+  "format_version": 1,
+  "segments": [
+    {"id": "segment-major", "label": "Major employers", "aliases": ["major employer"]},
+    {"id": "segment-small", "label": "Small businesses", "aliases": ["small business"]}
+  ],
+  "places": [
+    {"id": "place-all-countries", "label": "All countries", "aliases": [], "within": null},
+    {"id": "place-france", "label": "France", "aliases": [], "within": "place-all-countries"},
+    {"id": "place-netherlands", "label": "Netherlands", "aliases": ["the netherlands"], "within": "place-all-countries"}
+  ],
+  "teams": [
+    {"id": "sales-all-major", "label": "All countries major employers", "aliases": ["Major employers in all countries"], "segment": "segment-major", "place": "place-all-countries", "based_on": null},
+    {"id": "sales-france-major", "label": "France major employers", "aliases": ["Major employers in France"], "segment": "segment-major", "place": "place-france", "based_on": "sales-all-major"},
+    {"id": "sales-all-small", "label": "All countries small businesses", "aliases": ["Small businesses in all countries"], "segment": "segment-small", "place": "place-all-countries", "based_on": null}
+  ],
+  "use_wider_place": true,
+  "extra_teams": ["Trade fair visitors"],
+  "unclear_names": ["All countries"]
+}

@@ -1,0 +1,34 @@
+{
+  "format_version": 1,
+  "subject": "own",
+  "lookalikes": [
+    {"id": "lookalike-teaching", "label": "Teaches payroll", "state": "ruled", "teams": [], "not_teams": [], "may_be_idle": false,
+     "when": {"pattern": "\\bpayroll (?:lecturer|teacher|trainer|tutor)\\b"}, "unless": null, "owner_quote": "Teaching payroll is not running it", "date": "2026-11-16", "note": ""},
+    {"id": "lookalike-recruiting", "label": "Recruits payroll staff", "state": "ruled", "teams": [], "not_teams": [], "may_be_idle": false,
+     "when": {"pattern": "\\bpayroll (?:recruiter|recruitment)\\b"}, "unless": null, "owner_quote": "They hire payroll people and run no payroll", "date": "2026-11-16", "note": ""}
+  ],
+  "cues": [
+    {"id": "keyword-payroll", "label": "Runs payroll", "state": "ruled", "teams": [], "not_teams": [], "may_be_idle": false,
+     "when": {"test": "payroll-own-work"}, "unless": {"pattern": "\\b(?:apprentice|freelance|freelancer|intern|payroll (?:bureau|provider|vendor)|retired|self employed|student|volunteer)\\b"}, "owner_quote": "Anyone who runs payroll stays in", "date": "2026-11-16", "note": ""},
+    {"id": "keyword-pay-benefits", "label": "Looks after pay and benefits", "state": "ruled", "teams": [], "not_teams": [], "may_be_idle": false,
+     "when": {"pattern": "\\b(?:compensation|pay) (?:&|and) benefits\\b"}, "unless": null, "owner_quote": "Pay and benefits people choose payroll services", "date": "2026-11-16", "note": ""}
+  ],
+  "never": [
+    {"id": "never-premises", "label": "Guards and cleaners", "state": "ruled", "teams": [], "not_teams": [], "may_be_idle": false,
+     "when": {"pattern": "\\b(?:cleaner|security guard)\\b"}, "unless": null, "owner_quote": "Never these", "date": "2026-11-16", "note": ""},
+    {"id": "never-warehouse", "label": "Warehouse and driving jobs", "state": "pending", "teams": [], "not_teams": [], "may_be_idle": false,
+     "when": {"pattern": "\\b(?:driver|warehouse)\\b"}, "unless": null, "owner_quote": "", "date": "", "note": "Waiting for the owner"}
+  ],
+  "always": [
+    {"id": "always-finance-head", "label": "Top finance role", "state": "ruled", "teams": [], "not_teams": [], "may_be_idle": false,
+     "when": {"pattern": "\\b(?:cfo|chief financial officer|finance director|head of finance)\\b"}, "unless": null, "owner_quote": "The person who signs off the spending is always counted", "date": "2026-11-16", "note": ""},
+    {"id": "always-people-head", "label": "Top people role", "state": "ruled", "teams": [], "not_teams": [], "may_be_idle": false,
+     "when": {"pattern": "\\b(?:chief people officer|chro|head of hr|hr director)\\b"}, "unless": null, "owner_quote": "The most senior people role is one we never drop", "date": "2026-11-16", "note": ""}
+  ],
+  "rescue": [
+    {"id": "rescue-office-manager", "label": "Office managers", "state": "ruled", "teams": [], "not_teams": [], "may_be_idle": false,
+     "when": {"pattern": "\\boffice manager\\b"}, "unless": null, "owner_quote": "An office manager often handles pay", "date": "2026-11-16", "note": ""},
+    {"id": "rescue-bookkeeper", "label": "Bookkeepers", "state": "ruled", "teams": [], "not_teams": [], "may_be_idle": false,
+     "when": {"pattern": "\\b(?:bookkeeper|bookkeeping)\\b"}, "unless": null, "owner_quote": "Keep bookkeepers unless I have ruled them out", "date": "2026-11-16", "note": ""}
+  ]
+}

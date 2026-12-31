@@ -1,0 +1,67 @@
+{
+  "format_version": 1,
+  "priority_function": "Payroll",
+  "functions": [
+    {"id": "Payroll", "label": "Payroll", "description": "Gets employees paid: the pay run, deductions and each payslip of one organisation", "examples": ["Payroll Manager", "Payroll Clerk"], "colour": "#1F6F78", "catch_all": false,
+     "function_details": [
+       {"id": "Payroll management", "label": "Payroll management", "description": "Leads or manages payroll", "examples": ["Head of Payroll"]},
+       {"id": "Payroll processing", "label": "Payroll processing", "description": "Prepares and checks the pay run", "examples": ["Payroll Clerk"]},
+       {"id": "Payroll systems", "label": "Payroll systems", "description": "Looks after the systems that pay is run on", "examples": ["Payroll Systems Analyst"]},
+       {"id": "Payroll general", "label": "Other payroll", "description": "Payroll work with no finer kind", "examples": []}
+     ]},
+    {"id": "Human resources", "label": "Human resources", "description": "Hiring, employee matters and people policy", "examples": ["HR Manager", "Recruiter"], "colour": "#8A4F7D", "catch_all": false,
+     "function_details": [
+       {"id": "Recruitment", "label": "Recruitment", "description": "Finds and hires staff", "examples": ["Recruiter"]},
+       {"id": "HR leadership", "label": "HR leadership", "description": "Leads human resources", "examples": ["HR Director"]},
+       {"id": "HR general", "label": "Other human resources", "description": "Human resources work with no finer kind", "examples": ["HR Officer"]}
+     ]},
+    {"id": "Finance", "label": "Finance", "description": "Accounts, money and financial planning", "examples": ["Finance Director", "Accountant"], "colour": "#3A7D44", "catch_all": false,
+     "function_details": [
+       {"id": "Bookkeeping and accounts", "label": "Bookkeeping and accounts", "description": "Keeps and checks the books", "examples": ["Accountant", "Bookkeeper"]},
+       {"id": "Financial planning", "label": "Financial planning", "description": "Budgets, forecasts and analysis", "examples": ["Financial Analyst"]},
+       {"id": "Finance general", "label": "Other finance", "description": "Finance work with no finer kind", "examples": ["Finance Director"]}
+     ]},
+    {"id": "Office and administration", "label": "Office and administration", "description": "Runs the office, or assists and supports another person", "examples": ["Office Manager", "Personal Assistant"], "colour": "#B5651D", "catch_all": false,
+     "function_details": [
+       {"id": "Assistants and support", "label": "Assistants and support", "description": "Assists or supports somebody else", "examples": ["Personal Assistant"]},
+       {"id": "Office management", "label": "Office management", "description": "Runs an office", "examples": ["Office Manager"]},
+       {"id": "Administration general", "label": "Other administration", "description": "Clerical and front desk work", "examples": ["Receptionist"]}
+     ]},
+    {"id": "Information technology", "label": "Information technology", "description": "Computer systems, software and user support", "examples": ["IT Manager", "Software Developer"], "colour": "#4A5A8A", "catch_all": false,
+     "function_details": [
+       {"id": "IT support", "label": "IT support", "description": "Helps people who use the systems", "examples": ["IT Support Technician"]},
+       {"id": "Software development", "label": "Software development", "description": "Writes software", "examples": ["Software Developer"]},
+       {"id": "IT general", "label": "Other information technology", "description": "Technology work with no finer kind", "examples": ["IT Manager"]}
+     ]},
+    {"id": "Sales", "label": "Sales", "description": "Sells and looks after customers", "examples": ["Sales Manager", "Account Executive"], "colour": "#A23E48", "catch_all": false,
+     "function_details": [
+       {"id": "Account management", "label": "Account management", "description": "Looks after named customers", "examples": ["Account Manager"]},
+       {"id": "Sales general", "label": "Other sales", "description": "Sales work with no finer kind", "examples": ["Sales Manager"]}
+     ]},
+    {"id": "Other", "label": "Other", "description": "A real function that has no place in this list", "examples": ["Marketing Manager"], "colour": "#777777", "catch_all": true,
+     "function_details": [
+       {"id": "Other general", "label": "Other work", "description": "", "examples": []}
+     ]}
+  ],
+  "levels": [
+    {"id": "C-level", "label": "C-level", "description": "Chief officer, managing director or president", "examples": ["Chief Financial Officer"]},
+    {"id": "EVP / SVP", "label": "EVP / SVP", "description": "Executive or senior vice president", "examples": ["Senior Vice President"]},
+    {"id": "VP", "label": "VP", "description": "Vice president", "examples": ["VP Finance"]},
+    {"id": "Head of", "label": "Head of", "description": "Head of an area", "examples": ["Head of Payroll"]},
+    {"id": "Senior Director", "label": "Senior Director", "description": "Senior or executive director", "examples": ["Senior Director of Finance"]},
+    {"id": "Director", "label": "Director", "description": "Director", "examples": ["Finance Director"]},
+    {"id": "Manager", "label": "Manager", "description": "Manager, supervisor or team leader", "examples": ["Payroll Manager"]},
+    {"id": "Individual contributor", "label": "Individual contributor", "description": "Does the work, with no stated rank over others", "examples": ["Payroll Clerk"]},
+    {"id": "Assistant", "label": "Assistant", "description": "Assistant or secretary", "examples": ["Personal Assistant"]},
+    {"id": "Not stated", "label": "Not stated", "description": "No word of rank", "examples": []}
+  ],
+  "level_groups": {
+    "leader-levels": ["C-level", "EVP / SVP", "VP", "Head of", "Senior Director", "Director"]
+  },
+  "scopes": [
+    {"id": "global", "label": "Global", "description": "Global, international or multinational"},
+    {"id": "regional", "label": "Regional", "description": "A region of several countries, or a part called regional"},
+    {"id": "country", "label": "Country", "description": "One country"},
+    {"id": "unstated", "label": "Not stated", "description": "No word of geography"}
+  ]
+}

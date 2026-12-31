@@ -1,0 +1,24 @@
+{
+  "format_version": 1,
+  "identity_headers": ["name", "company|employer|organisation|organization", "email|mail|mobile|phone", "domain|link|profile|url|web|website", "contact ?person|record ?owner", "account ?id|contact ?id|^id$|record ?id"],
+  "never_identity_headers": ["position|role|title", "country|market|region|segment|team", "employees|industry|sector|size", "date|grade|note|notes|score|source|status"],
+  "leak_check_headers": ["family ?name|first ?name|full ?name|given ?name|last ?name|surname", "^company$|company ?name|employer|organisation ?name", "domain|email|mail|phone|profile|website", "account ?id|contact ?id|record ?id"],
+  "given_name": ["first name", "given name"],
+  "family_name": ["last name", "surname", "family name"],
+  "company": ["company", "company name", "employer"],
+  "value_readers": [
+    {"headers": "email|mail", "read_as": "email"},
+    {"headers": "domain|profile|url|web|website", "read_as": "web"},
+    {"headers": "id$", "read_as": "id"}
+  ],
+  "profile_hosts": ["people-pages.example"],
+  "title_headers": ["job title", "title", "position"],
+  "team_headers": ["team"],
+  "segment_headers": ["segment"],
+  "place_headers": ["country", "market"],
+  "dimensions": [
+    {"headers": ["country"], "label": "Country", "kind": "long"},
+    {"headers": ["industry", "sector"], "label": "Industry", "kind": "plain"},
+    {"headers": ["employees", "company size"], "label": "Company size", "kind": "size"}
+  ]
+}

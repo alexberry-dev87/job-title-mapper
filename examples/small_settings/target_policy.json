@@ -1,0 +1,24 @@
+{
+  "format_version": 1,
+  "subject": "own",
+  "status_labels": {"target_yes": "Target", "target_if": "Target if confirmed", "target_open": "Not settled", "target_no": "Not a target"},
+  "rules": [
+    {"id": "target-named-buyers", "label": "Titles named as buyers", "teams": [], "not_teams": [], "may_be_idle": false,
+     "when": {"on_list": "named_buyers", "view": "flat"}, "unless": null, "status": "target_yes", "list_note": ""},
+    {"block": "block-small-payroll", "teams": ["segment:segment-small"], "not_teams": [], "may_be_idle": false,
+     "when": {"fact": "function", "in": ["Payroll"]}, "unless": null,
+     "rules": [
+       {"id": "target-small-payroll-lead", "label": "Payroll managers and above in small businesses", "teams": [], "not_teams": [], "may_be_idle": false,
+        "when": {"fact": "level", "in": ["C-level", "EVP / SVP", "VP", "Head of", "Senior Director", "Director", "Manager"]}, "unless": null, "status": "target_yes", "list_note": ""}
+     ],
+     "otherwise": {"id": "target-small-payroll-rest", "label": "Other payroll staff in small businesses", "status": "target_open", "list_note": ""}},
+    {"id": "target-major-payroll-lead", "label": "Payroll managers and above in major employers", "teams": ["segment:segment-major"], "not_teams": [], "may_be_idle": false,
+     "when": {"all": [{"fact": "function", "in": ["Payroll"]}, {"fact": "level", "in": ["C-level", "EVP / SVP", "VP", "Head of", "Senior Director", "Director", "Manager"]}]}, "unless": null, "status": "target_yes", "list_note": ""},
+    {"id": "target-countries-finance-lead", "label": "Finance leaders in major employers", "teams": ["sales-all-major"], "not_teams": ["sales-france-major"], "may_be_idle": false,
+     "when": {"all": [{"fact": "function", "in": ["Finance"]}, {"fact": "level", "in": ["C-level", "EVP / SVP", "VP", "Head of", "Senior Director", "Director"]}]}, "unless": null, "status": "target_yes", "list_note": ""},
+    {"id": "target-france-finance-lead", "label": "Finance leaders in major employers in France", "teams": ["sales-france-major"], "not_teams": [], "may_be_idle": false,
+     "when": {"all": [{"fact": "function", "in": ["Finance"]}, {"fact": "level", "in": ["C-level", "EVP / SVP", "VP", "Head of", "Senior Director", "Director"]}]}, "unless": null, "status": "target_if", "list_note": "Only if payroll reports into finance"},
+    {"id": "target-small-finance", "label": "Finance in small businesses is not settled", "teams": ["sales-all-small"], "not_teams": [], "may_be_idle": false,
+     "when": {"fact": "function", "in": ["Finance"]}, "unless": null, "status": "target_open", "list_note": ""}
+  ]
+}

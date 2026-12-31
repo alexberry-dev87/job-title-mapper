@@ -1,0 +1,23 @@
+{
+  "format_version": 1,
+  "provider": "claude",
+  "external": {
+    "adapter": "",
+    "address": "",
+    "model": "",
+    "key_env": "TITLE_CHECKER_KEY",
+    "price_per_million_tokens": 0,
+    "spend_cap": 0,
+    "stop_at": 0,
+    "trial_titles": 10,
+    "max_title_length": 120,
+    "max_request_bytes": 6000,
+    "agreement_mark": 0.95,
+    "confidence_mark": 0.8,
+    "set_aside_factor": 3,
+    "retries": 2,
+    "failures_to_stop": 5,
+    "seconds_between": 0.5,
+    "request_seconds": 60
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "format_version": 1,
+  "report_title": "Job title map",
+  "group_labels": {"unidentified": "Unidentified", "out_of_scope": "Out of scope"},
+  "display_order": ["Payroll", "Human resources", "Finance", "Office and administration", "Information technology", "Sales", "Other"],
+  "comparison_pairs": [
+    {"id": "compare-major-small", "label": "Major employers against small businesses", "left": {"label": "Major employers", "teams": ["segment:segment-major"]}, "right": {"label": "Small businesses", "teams": ["segment:segment-small"]}}
+  ],
+  "size_bands": [
+    {"label": "Under 50", "from": 0},
+    {"label": "50 to 249", "from": 50},
+    {"label": "250 to 999", "from": 250},
+    {"label": "1,000 and over", "from": 1000}
+  ],
+  "list_name_words": ["contacts", "list", "report"],
+  "limits": {"side_titles": 10, "long_filter_values": 20, "examples": 3, "top_function_details": 5, "most_frequent_titles": 25, "list_name_length": 60, "teams_shown": 8},
+  "theme": {"page": "#FFFFFF", "text": "#1E1E1E", "muted": "#5F6368", "line": "#D9DCE1", "accent": "#1F6F78", "accent_text": "#FFFFFF", "heat_low": "#EEF4F9", "heat_high": "#8FB8D8", "share_low": "#F6F1E7", "share_high": "#D9BE85", "warning": "#8A4B00", "out_of_scope": "#8C8C8C"},
+  "logo_file": null
+}
